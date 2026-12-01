@@ -1,0 +1,55 @@
+[project]
+name = "bapple"
+version = "0.1.0"
+description = "Play Bad Apple!! on a monochrome VT320 using Latin-1 and DEC graphics glyphs"
+authors = [
+    { name = "Marko Vejnovic", email = "marko@harmont.dev" }
+]
+requires-python = ">=3.12"
+# `bapple play` runs on the stdlib alone so any host wired to the terminal can
+# drive it; only `bapple encode` needs the extra.
+dependencies = []
+
+[project.optional-dependencies]
+encode = ["numpy>=2", "pillow>=11"]
+
+[project.scripts]
+bapple = "bapple.__main__:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6",
+    "numpy>=2",
+    "pillow>=11",
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",  # conflicts with the formatter
+    "CPY001",  # no license header policy
+    "D203",    # conflicts with D211
+    "D213",    # conflicts with D212
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "D100",     # a test module's name says what it covers
+    "D103",     # a test's name is its claim; only non-obvious invariants get a docstring
+    "INP001",   # tests are not a package; pytest puts tests/ on sys.path for `terminal`
+    "PLR2004",  # expected values in assertions are the spec, not magic numbers
+    "S101",     # pytest asserts
+]
+
+[tool.pytest.ini_options]
+filterwarnings = ["error"]
+testpaths = ["tests"]
